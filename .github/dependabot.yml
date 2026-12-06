@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Keep the GitHub Actions used by CI up to date (e.g. the Node 24 move from v4 to v7).
+  - package-ecosystem: 'github-actions'
+    # "/" covers .github/workflows; the composite action in .github/actions needs listing too
+    directories:
+      - '/'
+      - '/.github/actions/*'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    # One PR for all action updates instead of one per action
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+    commit-message:
+      prefix: '[ci]'
