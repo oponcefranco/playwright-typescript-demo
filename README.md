@@ -169,7 +169,15 @@ docker compose run --rm --build playwright-tests
 Using [Colima](https://github.com/abiosoft/colima) instead of Docker Desktop? Run `colima start`
 first; everything else is the same.
 
-For detailed Docker instructions, see [DOCKER.md](DOCKER.md).
+Two things to know:
+
+- **Keep the image in step with Playwright.** The `Dockerfile`'s base image
+  (`mcr.microsoft.com/playwright:vX.Y.Z-jammy`) must match the `@playwright/test` version in
+  `package-lock.json` (`npm ls @playwright/test`). If they differ, every test fails with
+  `Executable doesn't exist at /ms-playwright/...`. Update both together.
+- **Pass settings through Compose.** `docker compose` reads all of `.env` (`env_file`). With
+  plain `docker run --env-file .env`, quotes around values (like `HEADER_TEXT='...'`) become
+  part of the value and break the text assertions; pass `-e NAME=value` instead.
 
 ## CI/CD Integration
 
