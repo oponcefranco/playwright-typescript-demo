@@ -11,7 +11,7 @@ runs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 'lts/*'
+        node-version-file: '.nvmrc'  # same Node as local dev and CircleCI
 
     - name: Cache npm dependencies
       id: npm-cache
@@ -20,7 +20,8 @@ runs:
         path: |
           ~/.npm
           node_modules
-        key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+        # .nvmrc is part of the key so a Node upgrade doesn't reuse node_modules from the old version
+        key: ${{ runner.os }}-npm-${{ hashFiles('.nvmrc', '**/package-lock.json') }}
         restore-keys: |
           ${{ runner.os }}-npm-
       continue-on-error: true
