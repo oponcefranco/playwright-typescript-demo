@@ -79,23 +79,31 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
 
       - name: Run Playwright tests
-        run: npm run test -- --project=${{ matrix.browser }} example.spec.ts
+        run: npm run test -- --project=${{ matrix.browser }}
         env:
           # Optimize for CI performance
           PLAYWRIGHT_WORKERS: 2
+          # Test settings: GitHub repository variables (Settings > Secrets and variables > Actions > Variables)
+          BASE_URL: ${{ vars.BASE_URL }}
+          HEADER_TEXT: ${{ vars.HEADER_TEXT }}
+          HEADER_LINK_1: ${{ vars.HEADER_LINK_1 }}
+          HEADER_LINK_2: ${{ vars.HEADER_LINK_2 }}
+          FOOTER_SERVER_STATUS_URL: ${{ vars.FOOTER_SERVER_STATUS_URL }}
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
-        if: always() && env.ACTIONS_RUNTIME_TOKEN != ''
+        # `act` (local runs) sets env.ACT and can't upload artifacts; GitHub can
+        if: always() && !env.ACT
         with:
           name: playwright-results-${{ matrix.browser }}
           path: |
             playwright-report/
             test-results/
+            junit-results/
           retention-days: 3
 
       - name: Archive test results (local fallback)
-        if: always() && env.ACTIONS_RUNTIME_TOKEN == ''
+        if: always() && env.ACT
         run: |
           echo "🎭 Playwright test results for ${{ matrix.browser }}:"
           echo "   Report: playwright-report/"

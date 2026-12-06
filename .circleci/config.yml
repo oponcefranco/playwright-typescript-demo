@@ -33,6 +33,9 @@ jobs:
           name: Run Playwright tests
           command: npm run test:chromium
 
+      - store_test_results:
+          path: junit-results
+
       - run:
           name: Debug - List generated files
           command: |
