@@ -4,6 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: playwright-demo
+    env_file: .env
     environment:
       - BASE_URL=${BASE_URL}
       - CI=true
@@ -21,7 +22,7 @@ services:
           memory: 1G
           cpus: '1'
     # Restart policy for resilience
-    restart: unless-stopped
+    restart: "no"
 
   # Development service
   playwright-dev:
@@ -29,6 +30,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: playwright-demo-dev
+    env_file: .env
     environment:
       - BASE_URL=${BASE_URL}
       - NODE_ENV=development

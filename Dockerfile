@@ -1,5 +1,5 @@
 # Use official Playwright image with pre-installed browsers
-FROM mcr.microsoft.com/playwright:v1.55.0-jammy
+FROM mcr.microsoft.com/playwright:v1.56.1-jammy
 
 # Install additional system dependencies if needed
 RUN apt-get update && apt-get install -y \
