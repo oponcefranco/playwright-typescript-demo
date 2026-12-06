@@ -22,7 +22,7 @@ jobs:
     outputs:
       npm-cache-hit: ${{ steps.deps.outputs.cache-hit }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js and Dependencies
         id: deps
@@ -45,7 +45,7 @@ jobs:
         # To enable multi-browser testing, uncomment browsers below:
         browser: [chromium] # firefox, webkit
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js and Dependencies
         uses: ./.github/actions/setup-deps
@@ -58,7 +58,7 @@ jobs:
           echo "PLAYWRIGHT_VERSION=$PLAYWRIGHT_VERSION" >> $GITHUB_ENV
 
       - name: Cache Playwright browsers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: playwright-cache
         with:
           path: |
@@ -91,7 +91,7 @@ jobs:
           FOOTER_SERVER_STATUS_URL: ${{ vars.FOOTER_SERVER_STATUS_URL }}
 
       - name: Upload test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         # `act` (local runs) sets env.ACT and can't upload artifacts; GitHub can
         if: always() && !env.ACT
         with:
