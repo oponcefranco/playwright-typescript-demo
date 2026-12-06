@@ -19,7 +19,7 @@ This project demonstrates a Playwright testing framework featuring:
 
 - **Test Framework**: [Playwright](https://playwright.dev/) v1.56.1
 - **Language**: TypeScript 5.9+
-- **Runtime**: Node.js 18+
+- **Runtime**: Node.js 22 (version pinned in `.nvmrc`)
 - **Code Quality**: ESLint + Prettier
 - **CI/CD**: GitHub Actions
 - **Containerization**: Docker + Docker Compose v2 (Docker Desktop or Colima)
@@ -29,7 +29,8 @@ This project demonstrates a Playwright testing framework featuring:
 
 ### Prerequisites
 
-- Node.js 18.0.0 or higher
+- Node.js 22 or higher. With nvm, run `nvm use` in the project folder to switch to the
+  version in `.nvmrc`; CI uses the same version.
 - npm or yarn package manager
 
 ### Install
