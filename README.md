@@ -17,12 +17,12 @@ This project demonstrates a Playwright testing framework featuring:
 
 ## Tech Stack
 
-- **Test Framework**: [Playwright](https://playwright.dev/) v1.55.0
+- **Test Framework**: [Playwright](https://playwright.dev/) v1.56.1
 - **Language**: TypeScript 5.9+
 - **Runtime**: Node.js 18+
 - **Code Quality**: ESLint + Prettier
 - **CI/CD**: GitHub Actions
-- **Containerization**: Docker + Docker Compose
+- **Containerization**: Docker + Docker Compose v2 (Docker Desktop or Colima)
 - **Environment Management**: dotenv
 
 ## Installation
@@ -162,9 +162,12 @@ This project includes Docker support for testing environments.
 docker build -t playwright-demo .
 docker run --rm -e BASE_URL=https://example.com playwright-demo
 
-# Using Docker Compose (recommended)
-docker-compose run --rm playwright-tests
+# Using Docker Compose (recommended; passes all .env settings)
+docker compose run --rm --build playwright-tests
 ```
+
+Using [Colima](https://github.com/abiosoft/colima) instead of Docker Desktop? Run `colima start`
+first; everything else is the same.
 
 For detailed Docker instructions, see [DOCKER.md](DOCKER.md).
 
